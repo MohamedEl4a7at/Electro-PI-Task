@@ -1,0 +1,808 @@
+{
+    "info": {
+        "_postman_id": "ee0d77e8-ee2a-4541-accc-014ebdee8c3d",
+        "name": "Project & Task Management API",
+        "description": "REST API for managing projects and tasks with JWT authentication. Base URL: http://localhost:3000/api/v1",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        { "key": "baseUrl",   "value": "http://localhost:3000/api/v1", "type": "string" },
+        { "key": "token",     "value": "",                             "type": "string" },
+        { "key": "projectId", "value": "",                             "type": "string" },
+        { "key": "taskId",    "value": "",                             "type": "string" }
+    ],
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Register",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "const res = pm.response.json();",
+                                    "if (res.data && res.data.token) {",
+                                    "    pm.collectionVariables.set('token', res.data.token);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/json" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"secret123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/register",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["auth", "register"]
+                        },
+                        "description": "Register a new user. Returns JWT token on success."
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"name\": \"mohaemd\",\n    \"email\": \"mohamed@gmail.com\",\n    \"password\": \"mohamed123\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/auth/register",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["auth", "register"]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Registered successfully\",\n    \"code\": 201,\n    \"data\": {\n        \"user\": {\n            \"name\": \"mohaemd\",\n            \"email\": \"mohamed@gmail.com\",\n            \"role\": \"member\",\n            \"createdAt\": \"2026-06-28T00:42:44.247Z\",\n            \"updatedAt\": \"2026-06-28T00:42:44.247Z\",\n            \"id\": \"6a406e048c4a6a75e0984eff\"\n        },\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YTQwNmUwNDhjNGE2YTc1ZTA5ODRlZmYiLCJpYXQiOjE3ODI2MDczNjQsImV4cCI6MTc4MzQ3MTM2NH0.ZuK-2da74sBlP0PdwDjMqOoaZ9yqp8kBfrVFfpVhSOE\"\n    }\n}"
+                        },
+                        {
+                            "name": "fail",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"email\": \"mohamed@gmail.com\",\n    \"password\": \"mohamed123\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/auth/register",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["auth", "register"]
+                                }
+                            },
+                            "status": "Bad Request",
+                            "code": 400,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": false,\n    \"key\": \"badRequest\",\n    \"message\": \"Name is required\",\n    \"code\": 400\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Login",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "const res = pm.response.json();",
+                                    "if (res.data && res.data.token) {",
+                                    "    pm.collectionVariables.set('token', res.data.token);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/json" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"admin@example.com\",\n    \"password\": \"password123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/login",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["auth", "login"]
+                        },
+                        "description": "Login with email and password. Returns JWT token.\n\nAdmin credentials: admin@example.com / password123\nMember credentials: member@example.com / password123"
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"email\": \"mohamed@gmail.com\",\n    \"password\": \"mohamed123\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/auth/login",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["auth", "login"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Login successful\",\n    \"code\": 200,\n    \"data\": {\n        \"user\": {\n            \"name\": \"mohaemd\",\n            \"email\": \"mohamed@gmail.com\",\n            \"role\": \"member\",\n            \"createdAt\": \"2026-06-28T00:42:44.247Z\",\n            \"updatedAt\": \"2026-06-28T00:42:44.247Z\",\n            \"id\": \"6a406e048c4a6a75e0984eff\"\n        },\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YTQwNmUwNDhjNGE2YTc1ZTA5ODRlZmYiLCJpYXQiOjE3ODI2MDczOTIsImV4cCI6MTc4MzQ3MTM5Mn0.0cYejf8V-5Z6-SjB8jwT5oOOh_-FvD1LsHbJ7-mpLI8\"\n    }\n}"
+                        },
+                        {
+                            "name": "fail",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"email\": \"mohamed@gmail.com\",\n    \"password\": \"wrongpassword\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/auth/login",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["auth", "login"]
+                                }
+                            },
+                            "status": "Unauthorized",
+                            "code": 401,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": false,\n    \"key\": \"unauthorized\",\n    \"message\": \"Invalid email or password\",\n    \"code\": 401\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Projects",
+            "item": [
+                {
+                    "name": "Create Project",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "const res = pm.response.json();",
+                                    "if (res.data && res.data.id) {",
+                                    "    pm.collectionVariables.set('projectId', res.data.id);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type",  "value": "application/json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"My New Project\",\n    \"description\": \"A project created via Postman\",\n    \"status\": \"active\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/projects",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["projects"]
+                        },
+                        "description": "Create a new project for the authenticated user.\n\nstatus enum: active | archived | completed (default: active)"
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    { "key": "Content-Type",  "value": "application/json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"title\": \"My New Project\",\n    \"description\": \"A project created via Postman\",\n    \"status\": \"active\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects"]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Project created successfully\",\n    \"code\": 201,\n    \"data\": {\n        \"title\": \"My New Project\",\n        \"description\": \"A project created via Postman\",\n        \"status\": \"active\",\n        \"userId\": \"6a406b0acbc191bef333ec82\",\n        \"createdAt\": \"2026-06-28T00:41:17.239Z\",\n        \"updatedAt\": \"2026-06-28T00:41:17.239Z\",\n        \"id\": \"6a406dad8c4a6a75e0984ef8\"\n    }\n}"
+                        },
+                        {
+                            "name": "fail",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    { "key": "Content-Type",  "value": "application/json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"description\": \"A project created via Postman\",\n    \"status\": \"active\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects"]
+                                }
+                            },
+                            "status": "Bad Request",
+                            "code": 400,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": false,\n    \"key\": \"badRequest\",\n    \"message\": \"Title is required\",\n    \"code\": 400\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Get All Projects",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/projects?page=1&limit=10&sortBy=createdAt&sortOrder=desc",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["projects"],
+                            "query": [
+                                { "key": "page",      "value": "1",         "description": "Page number. Min: 1. Default: 1." },
+                                { "key": "limit",     "value": "10",        "description": "Items per page. Min: 1, Max: 50. Default: 10." },
+                                { "key": "sortBy",    "value": "createdAt", "description": "Field to sort by. Enum: createdAt | updatedAt | title | status. Default: createdAt." },
+                                { "key": "sortOrder", "value": "desc",      "description": "Sort direction. Enum: asc | desc. Default: desc." }
+                            ]
+                        },
+                        "description": "Get all projects for the authenticated user with pagination and sorting."
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects?page=1&limit=10&sortBy=createdAt&sortOrder=desc",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects"],
+                                    "query": [
+                                        { "key": "page",      "value": "1",         "description": "Page number. Min: 1. Default: 1." },
+                                        { "key": "limit",     "value": "10",        "description": "Items per page. Min: 1, Max: 50. Default: 10." },
+                                        { "key": "sortBy",    "value": "createdAt", "description": "Field to sort by. Enum: createdAt | updatedAt | title | status. Default: createdAt." },
+                                        { "key": "sortOrder", "value": "desc",      "description": "Sort direction. Enum: asc | desc. Default: desc." }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Projects retrieved successfully\",\n    \"code\": 200,\n    \"data\": [\n        {\n            \"title\": \"My New Project\",\n            \"description\": \"A project created via Postman\",\n            \"status\": \"active\",\n            \"userId\": \"6a406b0acbc191bef333ec82\",\n            \"createdAt\": \"2026-06-28T00:41:17.239Z\",\n            \"updatedAt\": \"2026-06-28T00:41:17.239Z\",\n            \"id\": \"6a406dad8c4a6a75e0984ef8\"\n        },\n        {\n            \"title\": \"My New Project\",\n            \"description\": \"A project created via Postman\",\n            \"status\": \"active\",\n            \"userId\": \"6a406b0acbc191bef333ec82\",\n            \"createdAt\": \"2026-06-28T00:32:32.602Z\",\n            \"updatedAt\": \"2026-06-28T00:32:32.602Z\",\n            \"id\": \"6a406ba0cbc191bef333ec88\"\n        }\n    ],\n    \"paginate\": {\n        \"currentPage\": 1,\n        \"lastPage\": 1,\n        \"perPage\": 10,\n        \"total\": 2\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Get Project By ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/projects/{{projectId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["projects", "{{projectId}}"]
+                        },
+                        "description": "Get a single project by its ID."
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects/{{projectId}}",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects", "{{projectId}}"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Project retrieved successfully\",\n    \"code\": 200,\n    \"data\": {\n        \"title\": \"My New Project\",\n        \"description\": \"A project created via Postman\",\n        \"status\": \"active\",\n        \"userId\": \"6a406e048c4a6a75e0984eff\",\n        \"createdAt\": \"2026-06-28T00:45:27.495Z\",\n        \"updatedAt\": \"2026-06-28T00:45:27.495Z\",\n        \"id\": \"6a406ea78c4a6a75e0984f0b\"\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Update Project",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            { "key": "Content-Type",  "value": "application/json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"Updated Project Title\",\n    \"status\": \"completed\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/projects/{{projectId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["projects", "{{projectId}}"]
+                        },
+                        "description": "Update project title, description, or status.\n\nstatus enum: active | archived | completed"
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "PUT",
+                                "header": [
+                                    { "key": "Content-Type",  "value": "application/json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"title\": \"Updated Project Title\",\n    \"status\": \"completed\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects/{{projectId}}",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects", "{{projectId}}"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Project updated successfully\",\n    \"code\": 200,\n    \"data\": {\n        \"title\": \"Updated Project Title\",\n        \"description\": \"A project created via Postman\",\n        \"status\": \"completed\",\n        \"userId\": \"6a406e048c4a6a75e0984eff\",\n        \"createdAt\": \"2026-06-28T00:45:27.495Z\",\n        \"updatedAt\": \"2026-06-28T00:45:54.040Z\",\n        \"id\": \"6a406ea78c4a6a75e0984f0b\"\n    }\n}"
+                        },
+                        {
+                            "name": "fail",
+                            "originalRequest": {
+                                "method": "PUT",
+                                "header": [
+                                    { "key": "Content-Type",  "value": "application/json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"title\": \"Updated Project Title\",\n    \"status\": \"completed\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects/{{projectId}}",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects", "{{projectId}}"]
+                                }
+                            },
+                            "status": "Not Found",
+                            "code": 404,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": false,\n    \"key\": \"notFound\",\n    \"message\": \"Project not found\",\n    \"code\": 404\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Delete Project",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/projects/{{projectId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["projects", "{{projectId}}"]
+                        },
+                        "description": "Delete a project by ID. Also deletes all tasks under the project."
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "DELETE",
+                                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects/{{projectId}}",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects", "{{projectId}}"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Project deleted successfully\",\n    \"code\": 200,\n    \"data\": null\n}"
+                        },
+                        {
+                            "name": "fail",
+                            "originalRequest": {
+                                "method": "DELETE",
+                                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects/{{projectId}}",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects", "{{projectId}}"]
+                                }
+                            },
+                            "status": "Not Found",
+                            "code": 404,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": false,\n    \"key\": \"notFound\",\n    \"message\": \"Project not found\",\n    \"code\": 404\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Users",
+            "item": [
+                {
+                    "name": "Get All Users (Admin only)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/users?page=1&limit=10&sortOrder=desc",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["users"],
+                            "query": [
+                                { "key": "page",      "value": "1",    "description": "Page number. Min: 1. Default: 1." },
+                                { "key": "limit",     "value": "10",   "description": "Items per page. Min: 1, Max: 50. Default: 10." },
+                                { "key": "sortOrder", "value": "desc", "description": "Sort direction. Enum: asc | desc. Default: desc." }
+                            ]
+                        },
+                        "description": "List all users. Requires admin role — returns 403 for members.\n\nLogin as admin to use this endpoint:\n  email: admin@example.com\n  password: password123"
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                                "url": {
+                                    "raw": "{{baseUrl}}/users?page=1&limit=10&sortOrder=desc",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["users"],
+                                    "query": [
+                                        { "key": "page",      "value": "1",    "description": "Page number. Min: 1. Default: 1." },
+                                        { "key": "limit",     "value": "10",   "description": "Items per page. Min: 1, Max: 50. Default: 10." },
+                                        { "key": "sortOrder", "value": "desc", "description": "Sort direction. Enum: asc | desc. Default: desc." }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Users retrieved successfully\",\n    \"code\": 200,\n    \"data\": [\n        {\n            \"name\": \"mohaemd\",\n            \"email\": \"mohamed@gmail.com\",\n            \"role\": \"member\",\n            \"createdAt\": \"2026-06-28T00:42:44.247Z\",\n            \"updatedAt\": \"2026-06-28T00:42:44.247Z\",\n            \"id\": \"6a406e048c4a6a75e0984eff\"\n        },\n        {\n            \"name\": \"John Doe\",\n            \"email\": \"john@example.com\",\n            \"role\": \"member\",\n            \"createdAt\": \"2026-06-25T01:44:29.378Z\",\n            \"updatedAt\": \"2026-06-25T01:44:29.378Z\",\n            \"id\": \"6a3c87fd92f9e73f0ee12ea5\"\n        },\n        {\n            \"name\": \"Member User\",\n            \"email\": \"member@example.com\",\n            \"role\": \"member\",\n            \"createdAt\": \"2026-06-24T23:09:31.224Z\",\n            \"updatedAt\": \"2026-06-24T23:09:31.224Z\",\n            \"id\": \"6a3c63ab288c29d8153c660c\"\n        },\n        {\n            \"name\": \"Admin User\",\n            \"email\": \"admin@example.com\",\n            \"role\": \"admin\",\n            \"createdAt\": \"2026-06-24T23:09:31.125Z\",\n            \"updatedAt\": \"2026-06-24T23:09:31.125Z\",\n            \"id\": \"6a3c63ab288c29d8153c660a\"\n        }\n    ],\n    \"paginate\": {\n        \"currentPage\": 1,\n        \"lastPage\": 1,\n        \"perPage\": 10,\n        \"total\": 4\n    }\n}"
+                        },
+                        {
+                            "name": "fail",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                                "url": {
+                                    "raw": "{{baseUrl}}/users?page=1&limit=10&sortOrder=desc",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["users"],
+                                    "query": [
+                                        { "key": "page",      "value": "1",    "description": "Page number. Min: 1. Default: 1." },
+                                        { "key": "limit",     "value": "10",   "description": "Items per page. Min: 1, Max: 50. Default: 10." },
+                                        { "key": "sortOrder", "value": "desc", "description": "Sort direction. Enum: asc | desc. Default: desc." }
+                                    ]
+                                }
+                            },
+                            "status": "Forbidden",
+                            "code": 403,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": false,\n    \"key\": \"forbidden\",\n    \"message\": \"Insufficient permissions\",\n    \"code\": 403\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Tasks",
+            "item": [
+                {
+                    "name": "Create Task",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "const res = pm.response.json();",
+                                    "if (res.data && res.data.id) {",
+                                    "    pm.collectionVariables.set('taskId', res.data.id);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type",  "value": "application/json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"New Task\",\n    \"description\": \"Task description here\",\n    \"status\": \"pending\",\n    \"priority\": \"high\",\n    \"dueDate\": \"2026-12-31T00:00:00Z\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/projects/{{projectId}}/tasks",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["projects", "{{projectId}}", "tasks"]
+                        },
+                        "description": "Create a new task under a project.\n\nstatus enum: pending | inProgress | done (default: pending)\npriority enum: low | medium | high (default: medium)\ndueDate format: ISO 8601, must be a future date (e.g. 2026-12-31T00:00:00Z)"
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    { "key": "Content-Type",  "value": "application/json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"title\": \"New Task\",\n    \"description\": \"Task description here\",\n    \"status\": \"pending\",\n    \"priority\": \"high\",\n    \"dueDate\": \"2026-12-31T00:00:00Z\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects/{{projectId}}/tasks",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects", "{{projectId}}", "tasks"]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Task created successfully\",\n    \"code\": 201,\n    \"data\": {\n        \"title\": \"New Task\",\n        \"description\": \"Task description here\",\n        \"status\": \"pending\",\n        \"priority\": \"high\",\n        \"dueDate\": \"2026-12-31T00:00:00.000Z\",\n        \"projectId\": \"6a406fa68c4a6a75e0984f2a\",\n        \"userId\": \"6a406e048c4a6a75e0984eff\",\n        \"createdAt\": \"2026-06-28T00:50:00.216Z\",\n        \"updatedAt\": \"2026-06-28T00:50:00.216Z\",\n        \"id\": \"6a406fb88c4a6a75e0984f31\"\n    }\n}"
+                        },
+                        {
+                            "name": "fail (past dueDate)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    { "key": "Content-Type",  "value": "application/json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"title\": \"New Task\",\n    \"description\": \"Task description here\",\n    \"status\": \"pending\",\n    \"priority\": \"high\",\n    \"dueDate\": \"2024-12-31T00:00:00Z\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects/{{projectId}}/tasks",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects", "{{projectId}}", "tasks"]
+                                }
+                            },
+                            "status": "Bad Request",
+                            "code": 400,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": false,\n    \"key\": \"badRequest\",\n    \"message\": \"Due date must be in the future\",\n    \"code\": 400\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Get All Tasks",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/projects/{{projectId}}/tasks?page=1&limit=10&sortOrder=desc&status=pending&priority=high",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["projects", "{{projectId}}", "tasks"],
+                            "query": [
+                                { "key": "page",      "value": "1",         "description": "Page number. Min: 1. Default: 1." },
+                                { "key": "limit",     "value": "10",        "description": "Items per page. Min: 1, Max: 50. Default: 10." },
+                                { "key": "sortBy",    "value": "createdAt", "description": "Field to sort by. Enum: createdAt | updatedAt | title | status | priority | dueDate. Default: createdAt.", "disabled": true },
+                                { "key": "sortOrder", "value": "desc",      "description": "Sort direction. Enum: asc | desc. Default: desc." },
+                                { "key": "status",    "value": "pending",   "description": "Filter by status (optional). Enum: pending | inProgress | done." },
+                                { "key": "priority",  "value": "high",      "description": "Filter by priority (optional). Enum: low | medium | high." }
+                            ]
+                        },
+                        "description": "Get all tasks under a project with pagination, sorting, and optional filtering.\n\nstatus filter: pending | inProgress | done\npriority filter: low | medium | high"
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects/{{projectId}}/tasks?page=1&limit=10&sortOrder=desc&status=pending&priority=high",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects", "{{projectId}}", "tasks"],
+                                    "query": [
+                                        { "key": "page",      "value": "1",       "description": "Page number. Min: 1. Default: 1." },
+                                        { "key": "limit",     "value": "10",      "description": "Items per page. Min: 1, Max: 50. Default: 10." },
+                                        { "key": "sortOrder", "value": "desc",    "description": "Sort direction. Enum: asc | desc. Default: desc." },
+                                        { "key": "status",    "value": "pending", "description": "Filter by status (optional). Enum: pending | inProgress | done." },
+                                        { "key": "priority",  "value": "high",    "description": "Filter by priority (optional). Enum: low | medium | high." }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Tasks retrieved successfully\",\n    \"code\": 200,\n    \"data\": [\n        {\n            \"title\": \"New Task\",\n            \"description\": \"Task description here\",\n            \"status\": \"pending\",\n            \"priority\": \"high\",\n            \"dueDate\": \"2026-12-31T00:00:00.000Z\",\n            \"projectId\": \"6a406fa68c4a6a75e0984f2a\",\n            \"userId\": \"6a406e048c4a6a75e0984eff\",\n            \"createdAt\": \"2026-06-28T00:50:00.216Z\",\n            \"updatedAt\": \"2026-06-28T00:50:00.216Z\",\n            \"id\": \"6a406fb88c4a6a75e0984f31\"\n        }\n    ],\n    \"paginate\": {\n        \"currentPage\": 1,\n        \"lastPage\": 1,\n        \"perPage\": 10,\n        \"total\": 1\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Get Task By ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/projects/{{projectId}}/tasks/{{taskId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["projects", "{{projectId}}", "tasks", "{{taskId}}"]
+                        },
+                        "description": "Get a single task by ID."
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects/{{projectId}}/tasks/{{taskId}}",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects", "{{projectId}}", "tasks", "{{taskId}}"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Task retrieved successfully\",\n    \"code\": 200,\n    \"data\": {\n        \"title\": \"New Task\",\n        \"description\": \"Task description here\",\n        \"status\": \"pending\",\n        \"priority\": \"high\",\n        \"dueDate\": \"2026-12-31T00:00:00.000Z\",\n        \"projectId\": \"6a406fa68c4a6a75e0984f2a\",\n        \"userId\": \"6a406e048c4a6a75e0984eff\",\n        \"createdAt\": \"2026-06-28T00:50:00.216Z\",\n        \"updatedAt\": \"2026-06-28T00:50:00.216Z\",\n        \"id\": \"6a406fb88c4a6a75e0984f31\"\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Update Task",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            { "key": "Content-Type",  "value": "application/json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"status\": \"inProgress\",\n    \"priority\": \"medium\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/projects/{{projectId}}/tasks/{{taskId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["projects", "{{projectId}}", "tasks", "{{taskId}}"]
+                        },
+                        "description": "Update task fields.\n\nstatus enum: pending | inProgress | done\npriority enum: low | medium | high\ndueDate format: ISO 8601, must be a future date (e.g. 2026-12-31T00:00:00Z)"
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "PUT",
+                                "header": [
+                                    { "key": "Content-Type",  "value": "application/json" },
+                                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"status\": \"inProgress\",\n    \"priority\": \"medium\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects/{{projectId}}/tasks/{{taskId}}",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects", "{{projectId}}", "tasks", "{{taskId}}"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Task updated successfully\",\n    \"code\": 200,\n    \"data\": {\n        \"title\": \"New Task\",\n        \"description\": \"Task description here\",\n        \"status\": \"inProgress\",\n        \"priority\": \"medium\",\n        \"dueDate\": \"2026-12-31T00:00:00.000Z\",\n        \"projectId\": \"6a406fa68c4a6a75e0984f2a\",\n        \"userId\": \"6a406e048c4a6a75e0984eff\",\n        \"createdAt\": \"2026-06-28T00:50:00.216Z\",\n        \"updatedAt\": \"2026-06-28T00:55:53.127Z\",\n        \"id\": \"6a406fb88c4a6a75e0984f31\"\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Delete Task",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/projects/{{projectId}}/tasks/{{taskId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["projects", "{{projectId}}", "tasks", "{{taskId}}"]
+                        },
+                        "description": "Delete a task by ID."
+                    },
+                    "response": [
+                        {
+                            "name": "success",
+                            "originalRequest": {
+                                "method": "DELETE",
+                                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                                "url": {
+                                    "raw": "{{baseUrl}}/projects/{{projectId}}/tasks/{{taskId}}",
+                                    "host": ["{{baseUrl}}"],
+                                    "path": ["projects", "{{projectId}}", "tasks", "{{taskId}}"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": null,
+                            "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+                            "cookie": [],
+                            "body": "{\n    \"success\": true,\n    \"key\": \"success\",\n    \"message\": \"Task deleted successfully\",\n    \"code\": 200,\n    \"data\": null\n}"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
